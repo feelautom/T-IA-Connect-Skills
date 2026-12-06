@@ -14,7 +14,7 @@ Do not run server, license, catalog, or project-status diagnostics as a generic 
 search_mcp_tools matches English tool names and descriptions only: translate the user's request into English keywords before calling it, whatever language the user wrote in.
 When a tool returns an error or a refusal from TIA Portal, first call suggest_llm_tips_for_error with the exact error text, then search_tia_help and get_help_topic_details, and only then correct or work around it (say so in your summary); after fixing a non-trivial error, propose a sanitized tip with submit_llm_tip.
 
-MCP resources expose this generated catalog without installation. Native Codex or Claude Code installation is optional and must be confirmed in T-IA Connect MCP Setup; MCP itself never installs, updates, removes, or blocks on Skills.
+The generated Skills are published in the public GitHub repository https://github.com/feelautom/T-IA-Connect-Skills. T-IA Connect does not embed, serve or install them: the MCP server only gives that address and the prompt tia-connect-install-skills, which the user gives to an AI to read and install the Skills. MCP itself never installs, updates, removes, or blocks on Skills.
 
 Select one domain Skill:
 
