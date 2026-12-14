@@ -15,9 +15,9 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Procedure
 
-1. On/off indicator: a coloured shape over a grey one, Visible bound to the Bool tag with set_tag_binding (or set_visibility_animation when advertised for the object).
+1. On/off indicator: a coloured shape over a grey one, Visible bound to the Bool tag with set_tag_binding. set_visibility_animation and set_appearance_animation are for Basic and Comfort (Legacy) panels only, not for Unified.
 2. Colour by value: tag dynamization with evaluation type Range, one colour per range.
-3. Flashing: dynamization type Flashing, choose condition, colours and rate (set_flashing).
+3. Flashing: dynamization type Flashing, choose condition, colours and rate. set_flashing adds it on Unified items but never replaces an existing dynamization, and is proven on some object types only: read the result.
 4. Discrete alarm: create_hmi_alarm with a trigger tag and a trigger bit.
 
 ## Siemens rules and pitfalls
