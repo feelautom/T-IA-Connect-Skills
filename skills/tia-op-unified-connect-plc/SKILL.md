@@ -30,6 +30,7 @@ Copilot exposes the same operations under the same names when it advertises them
 ## Verify
 
 - A successful compile does not prove communication: see live values on the screen.
+- With a simulated CPU the link has not been seen working: in the one test made, the screen stayed greyed out. Tell the user before starting.
 - Hatched values: no valid value. Quality code 0x18 means never received, 0x14 means lost after reception.
 - System alarm 537526273: connection not established. 537526274: CPU not in RUN. 537526276: PLC monitoring resources exceeded.
 

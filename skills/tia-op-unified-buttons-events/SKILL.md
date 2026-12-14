@@ -17,7 +17,7 @@ Copilot exposes the same operations under the same names when it advertises them
 
 1. set_event_handler on the object with the event and a JavaScript body.
 2. Toggle on click: let t = Tags("HMI_Motor"); t.Write(!t.Read());
-3. Momentary command: write true on Press and false on Release.
+3. Momentary command: write true on Press and false on Release (not verified in execution).
 4. compile_device after the handlers.
 
 ## Siemens rules and pitfalls

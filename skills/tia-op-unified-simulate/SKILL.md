@@ -17,8 +17,8 @@ Copilot exposes the same operations under the same names when it advertises them
 ## Procedure
 
 1. compile_device (PLC when linked, and HMI), then save_project.
-2. A simulated CPU must be powered on before the HMI simulation (tia-op-plcsim-create-load). Linked tests also need it loaded, and in RUN.
-3. The user starts the simulation in TIA Portal (Online > Simulation > Start). T-IA Connect has no tool that loads the HMI.
+2. Linked tests need the simulated CPU loaded and in RUN (tia-op-plcsim-create-load). For an HMI alone, the tests made so far powered on an empty simulated CPU first; this is an observation, not a Siemens rule, and the case without any CPU is not verified.
+3. The user starts the simulation in TIA Portal (Online > Simulation > Start). In the published catalogue (2.8.589) no MCP tool loads the HMI.
 4. Once loaded once, list_unified_runtime_projects, start_unified_runtime_project and stop_unified_runtime_project act on the loaded copy.
 5. Open https://localhost or the PC name in a browser and sign in to WinCC Unified RT.
 
@@ -27,7 +27,7 @@ Copilot exposes the same operations under the same names when it advertises them
 - The download uses Ethernet port 20008: another program holding it blocks loading.
 - A complete load stops a running simulation.
 - After a change, load the HMI again: starting Runtime does not take new engineering data.
-- Linked communication with a simulated CPU is the part to check most carefully; report it as working only when values appear.
+- Linked simulation is not verified in execution: in the one test made, the screen stayed greyed out. Tell the user first, and report the link as working only when values appear.
 
 ## Verify
 
