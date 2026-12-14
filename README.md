@@ -16,7 +16,7 @@ Each skill is a folder with a `SKILL.md` and an optional `references/` folder.
 
 ## Operation skills (`tia-op-*`)
 
-One short skill per TIA Portal operation, loaded at the moment of the operation: prerequisites, order of the calls, the Siemens rules that matter and how to verify the result. Written from the TIA Portal information system (help, V20), reworded, with the topics named at the end of each skill. They complement the domain skills above.
+One short skill per TIA Portal operation, loaded at the moment of the operation: prerequisites, order of the calls, the Siemens rules that matter and how to verify the result. Written from the TIA Portal information system (help, V20), reworded, with the topics named at the end of each skill. They complement the domain skills above. Most procedures have not been replayed end to end on a real project: treat them as guidance and verify each result.
 
 | Skill | Operation |
 |---|---|
