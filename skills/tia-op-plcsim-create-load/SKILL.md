@@ -1,0 +1,39 @@
+---
+name: tia-op-plcsim-create-load
+description: Create a PLC instance in PLCSIM Advanced and load hardware and program into it. Use before any simulation of an S7-1500 program. Déclencheurs : créer un automate PLCSIM, charger dans le simulateur, mettre en RUN.
+---
+
+# Create and load a simulated PLC
+
+Load this Skill at the moment of the operation. It does not authorize any change, download or online
+operation: the user's request and the T-IA Connect server decide that. Tool names are MCP names; the
+Copilot exposes the same operations under the same names when it advertises them.
+
+## Before
+
+- plcsim_status first, and resolve its warnings. Do not delete, power off or load an instance you did not create without the user's agreement.
+- list_devices: CPU order number and PROFINET address.
+
+## Procedure
+
+1. plcsim_create_instance with the exact order number as cpuType.
+2. plcsim_power_on (the CPU goes to STOP), then plcsim_set_network and plcsim_get_network. Softbus mode: send subnetMask 0.0.0.0. TCP/IP modes: instance and PC adapter in the same subnet.
+3. compile_device with scope device (hardware and software), then save_project.
+4. download_to_plc with scope Hardware, then with scope Software. Say before calling that the CPU is stopped and restarted.
+5. Confirm RUN with plcsim_status; plcsim_run starts a CPU that already holds a program.
+
+## Siemens rules and pitfalls
+
+- Do not call plcsim_run before the first load: an empty CPU cannot run.
+- In a TCP/IP mode scan_online_access may list no device although the download succeeds.
+- A download whose operation state is unknown is not retried before checking the CPU with plcsim_status.
+- A PLCSIM Advanced window (trial licence notice) on the simulation PC can block power on: ask the user to look.
+- Loading transfers what differs between offline and online. Loading with reset returns every value, retentive ones included, to its initial value.
+
+## Verify
+
+- plcsim_status shows the instance in RUN without error LED.
+
+## Source
+
+TIA Portal information system (help), topics: Introduction to loading of blocks; General information on compiling project data.
