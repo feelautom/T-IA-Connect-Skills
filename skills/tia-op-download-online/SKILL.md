@@ -23,6 +23,7 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Siemens rules and pitfalls
 
+- With PLCSIM in a TCP/IP mode (TCPIPSingleAdapter) the server no longer answers the load questions by itself (it does so only in Softbus mode): pass every answer in `answers` (TlsVerificationConfiguration, ConsistentBlocksDownload, AlarmTextLibrariesDownload, StartModules). Verified 15/12/2026: Trusted and StartModule, chosen by the user, loaded the CPU and started it.
 - A normal load transfers what differs between offline and online.
 - The "stop modules" question: answering "no action" is refused by TIA ("configuration provided is invalid") when the simulated CPU is in RUN; only the stop-all answer is accepted. The result of that refused call has operation state unknown: read get_cpu_state before retrying.
 - In one test, after a first download call without answers was interrupted, the next calls failed at once with "DownloadProvider service is null" until the project was closed and reopened. Cause not established (defect open); if it happens, reopen the project.

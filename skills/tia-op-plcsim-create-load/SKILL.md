@@ -20,7 +20,16 @@ Copilot exposes the same operations under the same names when it advertises them
 2. plcsim_power_on (the CPU goes to STOP), then plcsim_set_network and plcsim_get_network. Softbus mode: send subnetMask 0.0.0.0. TCP/IP modes: instance and PC adapter in the same subnet.
 3. compile_device with scope device (hardware and software), then save_project.
 4. download_to_plc with scope Hardware, then with scope Software. Say before calling that the CPU is stopped and restarted.
-5. Confirm RUN with plcsim_status; plcsim_run starts a CPU that already holds a program. The Software load may already leave the CPU in RUN (the server answers the start-modules question itself in simulation); in that case plcsim_run is not needed. After a load where you answered the questions yourself, the CPU is in STOP: start_cpu, with targetPlcSimInstance if the instance name differs from the CPU name.
+5. Confirm RUN with plcsim_status; plcsim_run starts a CPU that already holds a program. The Software load may already leave the CPU in RUN (in Softbus mode the server answers the start-modules question itself; in a TCP/IP mode you answer it); in that case plcsim_run is not needed. After a load where you answered the questions yourself, the CPU is in STOP: start_cpu, with targetPlcSimInstance if the instance name differs from the CPU name.
+
+## Switching the network mode (Softbus to TCP/IP)
+
+The order matters, each step refused otherwise (verified on V21.1, 15/12/2026):
+
+1. plcsim_power_off on every instance. A mode change with an instance powered on fails (-72).
+2. plcsim_set_runtime_config with networkMode TCPIPSingleAdapter.
+3. plcsim_set_net_interface_bindings with pcInterfaceIndex 0. Before the mode change it fails (-19).
+4. Create the instance, plcsim_power_on, then plcsim_set_network (for example 192.168.0.1 and 255.255.255.0). set_network only works while the instance is powered on.
 
 ## Siemens rules and pitfalls
 
