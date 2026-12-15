@@ -23,6 +23,8 @@ Copilot exposes the same operations under the same names when it advertises them
 ## Siemens rules and pitfalls
 
 - Slot rules depend on the family: modules can only go to slots the catalogue allows.
+- A SIMATIC PC station is not added as a generic PC device (refused: a PC station needs its rack). Add it with the order number of the Runtime it hosts (for a Unified Runtime, the `OrderNumber:6AV2 155-.../21.0.0.0` identifier found with search_hardware_catalog): this creates the station and its HMI software together. Then plug the Industrial Ethernet interface (IE General) in the free slot and give it an address with configure_network on the project subnet.
+- On a new PC station with a Unified Runtime, the HMI compile fails until "Activate encrypted transfer" is unchecked in Runtime settings > General. Openness cannot do it: ask the user.
 - S7-1500: up to 31 modules besides the CPU on one rack; at most three power supply modules, each feeding the modules to its right.
 - change_cpu_type changes the configuration: check the program and addresses afterwards.
 

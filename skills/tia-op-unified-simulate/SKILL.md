@@ -24,10 +24,13 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Siemens rules and pitfalls
 
+- Rule from the product owner (15/12/2026): the link must be completely green in TIA Portal (network view, online access dialog: no red cross, no error icon) before any simulation test. If anything is not green, communication will not work: fix it first. Never call the link good from tool readbacks alone, and never ask the user to run a test while something is red.
 - The download uses Ethernet port 20008: another program holding it blocks loading.
 - A complete load stops a running simulation.
 - After a change, load the HMI again: starting Runtime does not take new engineering data.
-- Linked simulation is not verified in execution: in the one test made, the screen stayed greyed out. Tell the user first, and report the link as working only when values appear.
+- Linked simulation was seen working on a PC station and on a Unified panel once the HMI connection was disabled at startup (see tia-op-unified-connect-plc: create it with `online=false`). With a connection created enabled at startup the screen stayed greyed out and the driver opened no connection. Report the link as working only when values appear.
+- One Unified Runtime project runs at a time on a machine: starting the simulation of another HMI stops the running one. Give each screen a distinct title text so you can tell which HMI is on screen.
+- start_unified_runtime_project refuses a project with unsaved changes (save_project first) and needs the source project open and selected in T-IA Connect.
 
 ## Verify
 

@@ -15,7 +15,7 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Procedure
 
-1. create_project or open_project; select_project_instance when several instances run.
+1. create_project or open_project; select_project_instance (instance id and port) when several instances run. These calls are asynchronous: they return a jobId, poll get_job_status until it is Completed (creating a project took about a minute). Say whether TIA Portal shows its window (showGui); the server setting may ask.
 2. save_project after every meaningful step and before anything that can close TIA Portal or start a simulation.
 3. archive_project before a risky change or an upgrade; retrieve_project restores an archive.
 4. close_project only when the user asked for it: unsaved work is lost.

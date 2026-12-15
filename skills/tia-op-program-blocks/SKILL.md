@@ -17,7 +17,7 @@ Copilot exposes the same operations under the same names when it advertises them
 ## Procedure
 
 1. Choose: OB called by the system, FB with its own memory (instance DB), FC without memory, DB for data.
-2. create_scl_block, create_program_block or generate_and_import_block; create_udt first for shared structures.
+2. create_program_block (language SCL, code in the networks list) or generate_and_import_block; create_scl_block is deprecated. create_udt first for shared structures. Read get_block_generation_guide before the first generation.
 3. compile_block, then compile_device.
 4. On a compile or import error, look up suggest_llm_tips_for_error and search_tia_help before changing the logic.
 
@@ -25,6 +25,7 @@ Copilot exposes the same operations under the same names when it advertises them
 
 - The same output should be written in one place only.
 - Keywords and reserved identifiers cannot be used as names.
+- Replacing a block that was never compiled is refused (it cannot be exported while inconsistent): compile it first.
 - Do not replace an existing block without the user's agreement: snapshot it first (create_block_snapshot).
 
 ## Verify

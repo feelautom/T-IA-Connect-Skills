@@ -23,6 +23,8 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Siemens rules and pitfalls
 
+- Bundled model (create_from_master_copy): use the exact master copy path the catalogue lists (for example `Unified_Panel_EncryptedTransferOff`, not the panel name) and the target type identifier with version `21.0.0.0` even when the hardware catalogue shows 21.1. The result is an empty device: no tag table content, no screen, no connection. The device is named HMI_1 and its software HMI_1_RT; use the names returned.
+- PC station: add_device with the Runtime order number creates the station and the HMI software together; plug the Ethernet interface and set its address (tia-op-hardware-add-device), then create the connection (tia-op-unified-connect-plc).
 - A Unified device created from scratch fails its first compile while encrypted transfer is activated without a password.
 - Never replace an existing panel automatically after a compile error.
 - A missing WinCC Unified Runtime licence starts Runtime in demo mode: tell the user.

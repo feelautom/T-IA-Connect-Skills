@@ -15,7 +15,7 @@ Copilot exposes the same operations under the same names when it advertises them
 
 ## Procedure
 
-1. create_subnet if needed, then configure_network for each interface.
+1. create_subnet if needed, then configure_network for each interface. It needs the interface path and node index: read them first with get_device_network_info. A device with two interfaces (a Unified panel has two): configure the one the connection will use.
 2. An IO system needs an IO controller (CPU or CP) and at least one IO device connected through their PROFINET interfaces; list_io_systems reads it back.
 3. configure_profinet_identity for the device name.
 4. Real hardware: the device name configured offline must also be assigned online to each IO device (TIA Portal: Assign PROFINET device name).

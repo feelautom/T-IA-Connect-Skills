@@ -20,10 +20,13 @@ Copilot exposes the same operations under the same names when it advertises them
 2. plcsim_power_on (the CPU goes to STOP), then plcsim_set_network and plcsim_get_network. Softbus mode: send subnetMask 0.0.0.0. TCP/IP modes: instance and PC adapter in the same subnet.
 3. compile_device with scope device (hardware and software), then save_project.
 4. download_to_plc with scope Hardware, then with scope Software. Say before calling that the CPU is stopped and restarted.
-5. Confirm RUN with plcsim_status; plcsim_run starts a CPU that already holds a program.
+5. Confirm RUN with plcsim_status; plcsim_run starts a CPU that already holds a program. The Software load may already leave the CPU in RUN (the server answers the start-modules question itself in simulation); in that case plcsim_run is not needed. After a load where you answered the questions yourself, the CPU is in STOP: start_cpu, with targetPlcSimInstance if the instance name differs from the CPU name.
 
 ## Siemens rules and pitfalls
 
+- An instance created with a name already used reuses the persistence folder of the earlier instance (old program, protection, possibly a password). Use a new name for a clean start.
+- plcsim_delete_instance deletes the persistence by default: pass deletePersistence=false to keep it. Never delete an instance or persistence you did not create.
+- The Hardware load takes about two minutes, with a "failed to start" warning that is expected; the CPU stays in STOP until the Software load.
 - Do not call plcsim_run before the first load: an empty CPU cannot run.
 - In a TCP/IP mode scan_online_access may list no device although the download succeeds.
 - A download whose operation state is unknown is not retried before checking the CPU with plcsim_status.
